@@ -4,9 +4,7 @@ import './App.css';
 
 function App() {
 
-  // let name = "Mohammad Arhami";
-  const [name , setName] = useState("Mohammad")
-  const [events ] = useState([
+  const [events , setEvents ] = useState([
     {title : "a" , id : 1},
     {title : "b" , id : 2},
     {title : "c" , id : 3},
@@ -15,25 +13,26 @@ function App() {
     {title : "f" , id : 6}
   ]);
 
-  const handlClick = () => {
-    // name = "Milad Arhami";
-
-    setName("Milad")
-
-    console.log(name);
+  const handlClick = (id) => {
+    
+    setEvents((prevEvents) => {
+      return prevEvents.filter((e) => {
+        return id !== e.id
+      })
+    })
+    
   }
 
   return (
     <div className="App">
       <header className="App-header">
         <img src={logo} className="App-logo" alt="logo" />
-        <h1>{name}</h1>
-        <button onClick={handlClick}>Click Me</button>
 
         {
-          events.map((item) => (
+          events.map((item , index) => (
             <div key={events.id}>
-              <h2>{item.title}</h2>
+              <h2>{index + 1} = {item.title}</h2>
+              <button onClick={() => handlClick(item.id)}>Delete</button>
             </div>
           ))
         }
