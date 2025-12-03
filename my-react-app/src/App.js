@@ -31,7 +31,7 @@ function App() {
       {
         showEvents && (
           <div>
-            <button onClick={() => {setShowEvents(false)}}>Hide</button>
+            <button className="btn" onClick={() => {setShowEvents(false)}}>Hide</button>
           </div>
         )
       }
@@ -39,19 +39,21 @@ function App() {
       {
         !showEvents && (
           <div>
-            <button onClick={() => {setShowEvents(true)}}>Show</button>
+            <button  className="btn" onClick={() => {setShowEvents(true)}}>Show</button>
           </div>
         )
       }
 
+      <div className="items-container">
       {
         showEvents && events.map((item , index) => (
           <div key={events.id}>
             <h2>{index + 1} = {item.title}</h2>
-            <button onClick={() => handlClick(item.id)}>Delete</button>
+            <button className="del" onClick={() => handlClick(item.id)}>Delete</button>
           </div>
         ))
       }
+      </div>
 
 
       </header>

@@ -3,8 +3,9 @@
 }
 
 .App-logo {
-  height: 40vmin;
+  height: 30vmin;
   pointer-events: none;
+  margin-top: -140px;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -35,4 +36,50 @@
   to {
     transform: rotate(360deg);
   }
+}
+
+
+.items-container{
+  width: 100%;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+}
+
+button.btn {
+  color:#61dafb;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  padding: 8px 30px;
+  font-size: 15px;
+  font-weight: 500;
+  margin-top: 30px;
+  margin-bottom: 30px;
+  font-family: inherit;
+  transition: all 0.3s;
+  background-color: #1a1a1a;
+  cursor: pointer;
+}
+button.btn:hover {
+  transform: scale(1.1);
+  border-color: #646cff;
+}
+
+
+
+button.del{
+  color: rgb(255, 255, 255);
+  outline: none;
+  border-radius: 8px;
+  padding: 5px 15px;
+  transition: all 0.5s;
+  cursor: pointer;
+  border: 1px solid rgb(255, 255, 255);
+  background-color: transparent;
+}
+
+button.del:hover{
+  transform: scale(1.1);
+  border: 1px solid rgb(218, 0, 0);
+  background-color: rgb(218, 0, 0);
 }
