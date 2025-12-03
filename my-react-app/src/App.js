@@ -4,6 +4,8 @@ import './App.css';
 
 function App() {
 
+  const [showEvents , setShowEvents] = useState(true);
+
   const [events , setEvents ] = useState([
     {title : "a" , id : 1},
     {title : "b" , id : 2},
@@ -13,14 +15,12 @@ function App() {
     {title : "f" , id : 6}
   ]);
 
-  const handlClick = (id) => {
-    
+  const handlClick = (id) => { 
     setEvents((prevEvents) => {
       return prevEvents.filter((e) => {
         return id !== e.id
       })
     })
-    
   }
 
   return (
@@ -28,14 +28,30 @@ function App() {
       <header className="App-header">
         <img src={logo} className="App-logo" alt="logo" />
 
-        {
-          events.map((item , index) => (
-            <div key={events.id}>
-              <h2>{index + 1} = {item.title}</h2>
-              <button onClick={() => handlClick(item.id)}>Delete</button>
-            </div>
-          ))
-        }
+      {
+        showEvents && (
+          <div>
+            <button onClick={() => {setShowEvents(false)}}>Hide</button>
+          </div>
+        )
+      }
+
+      {
+        !showEvents && (
+          <div>
+            <button onClick={() => {setShowEvents(true)}}>Show</button>
+          </div>
+        )
+      }
+
+      {
+        showEvents && events.map((item , index) => (
+          <div key={events.id}>
+            <h2>{index + 1} = {item.title}</h2>
+            <button onClick={() => handlClick(item.id)}>Delete</button>
+          </div>
+        ))
+      }
 
 
       </header>
